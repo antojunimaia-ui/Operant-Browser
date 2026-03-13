@@ -247,3 +247,4 @@ Distribuído sob a licença **ISC**. Veja o arquivo `LICENSE` para mais detalhes
 Feito com ❤️ por **Junior_7i** · Operant Browser v2.1.3
 
 </div>
+
