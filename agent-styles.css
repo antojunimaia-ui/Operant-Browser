@@ -1,0 +1,124 @@
+/* Adicionar ao final do styles.css */
+
+.agent-header-actions {
+    display: flex;
+    gap: 8px;
+}
+
+#agent-config h4 {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-main);
+    margin: 0 0 12px 0;
+}
+
+#agent-config label {
+    display: block;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-dim);
+    margin-bottom: 6px;
+    margin-top: 8px;
+}
+
+#agent-config select {
+    width: 100%;
+    background: var(--bg-main);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 8px 12px;
+    color: var(--text-main);
+    font-size: 13px;
+    outline: none;
+    transition: all 0.2s ease;
+    margin-bottom: 8px;
+}
+
+#agent-config select:focus {
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.1);
+}
+
+#agent-config .primary-btn {
+    width: 100%;
+    background: var(--accent-color);
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 6px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin-top: 12px;
+}
+
+#agent-config .primary-btn:hover {
+    background: #0ea5e9;
+    transform: translateY(-1px);
+}
+
+#agent-config .secondary-btn {
+    width: 100%;
+    background: transparent;
+    color: var(--text-dim);
+    border: 1px solid var(--border-color);
+    padding: 10px 16px;
+    border-radius: 6px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin-top: 8px;
+}
+
+#agent-config .secondary-btn:hover {
+    background: var(--bg-hover);
+    color: var(--text-main);
+}
+
+/* Feedback Actions Styles */
+.msg-feedback-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+    justify-content: flex-end;
+    opacity: 0.6;
+    transition: opacity 0.2s;
+}
+
+.msg-feedback-actions:hover {
+    opacity: 1;
+}
+
+.feedback-btn {
+    background: transparent;
+    border: none;
+    color: #666;
+    cursor: pointer;
+    padding: 6px;
+    border-radius: 4px;
+    transition: all 0.2s;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.feedback-btn:hover {
+    background: rgba(255, 255, 255, 0.05);
+    color: #ccc;
+    transform: translateY(-1px);
+}
+
+.feedback-btn.like.active {
+    color: #4ade80;
+    /* Green */
+}
+
+.feedback-btn.dislike.active {
+    color: #ef4444;
+    /* Red */
+}
+
+.feedback-btn i {
+    pointer-events: none;
+}

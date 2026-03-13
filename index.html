@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Operant Browser</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="agent-styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div id="login-screen">
+        <div class="login-container">
+            <div class="login-content">
+                <div class="login-header">
+                    <div class="login-logo">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h1>Operant Browser</h1>
+                    <p class="login-subtitle">A nova era da navegação inteligente.</p>
+                </div>
+
+                <div class="auth-info-box"
+                    style="background: rgba(234, 179, 8, 0.1); border: 1px solid rgba(234, 179, 8, 0.2); border-radius: 6px; padding: 12px; margin-bottom: 20px; text-align: left;">
+                    <p style="color: #ca8a04; font-size: 13px; margin: 0; display: flex; gap: 8px; align-items: start;">
+                        <i class="fas fa-triangle-exclamation" style="margin-top: 2px;"></i>
+                        <span><strong>Recomendação:</strong> Para que o Agente de IA funcione plenamente em sites como
+                            YouTube ou Gmail, recomendamos usar suas credenciais reais do Google aqui.</span>
+                    </p>
+                </div>
+
+                <div class="login-actions">
+                    <div class="auth-form">
+                        <input type="email" id="operant-email" placeholder="E-mail" class="auth-input">
+                        <input type="password" id="operant-password" placeholder="Senha" class="auth-input">
+                        <button id="operant-login-btn" class="login-btn primary">
+                            <span id="auth-btn-text">Entrar na Operant Account</span>
+                        </button>
+                        <div class="auth-toggle">
+                            <span id="auth-toggle-text">Ainda não tem uma conta?</span>
+                            <a href="#" id="auth-toggle-link">Criar conta</a>
+                        </div>
+                    </div>
+
+                    <button id="skip-login-btn" class="login-btn skip">
+                        <span>Continuar como Convidado</span>
+                    </button>
+                </div>
+
+                <div class="login-footer">
+                    <p><i class="fas fa-info-circle"></i> O login é opcional. Use-o para salvar seu histórico, favoritos
+                        e manter-se conectado em seus sites favoritos.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="app-container" class="hidden">
+        <!-- Row 1: Tabs and Top Bar -->
+        <div id="top-bar">
+            <div id="tabs-container">
+                <button id="tabs-menu-btn" title="Menu de Guias"><i class="fas fa-chevron-down"></i></button>
+                <div id="tabs-list">
+                    <!-- Tabs will be injected here -->
+                </div>
+                <button id="new-tab-btn" title="Nova Guia"><i class="fas fa-plus"></i></button>
+            </div>
+            <div class="window-controls-spacer"></div>
+        </div>
+
+        <!-- Row 2: Navigation and Address Bar -->
+        <header id="browser-toolbar">
+            <div class="nav-controls">
+                <button id="back-btn" class="nav-btn" title="Voltar"><i class="fas fa-arrow-left"></i></button>
+                <button id="forward-btn" class="nav-btn" title="Avançar"><i class="fas fa-arrow-right"></i></button>
+                <button id="reload-btn" class="nav-btn" title="Recarregar"><i class="fas fa-redo"></i></button>
+            </div>
+
+            <div class="address-bar-container">
+                <div class="address-bar-wrapper">
+                    <div class="site-info">
+                        <i class="fas fa-lock security-icon"></i>
+                    </div>
+                    <input type="text" id="url-input" placeholder="Pesquise ou digite um endereço" spellcheck="false">
+                    <div class="address-actions">
+                        <button id="star-btn" class="icon-btn"><i class="far fa-star"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-controls">
+                <button id="agent-toggle-btn" class="icon-btn" title="Agente IA"><i class="fas fa-robot"></i></button>
+                <button id="browser-settings-btn" class="icon-btn" title="Configurações do Navegador"><i
+                        class="fas fa-cog"></i></button>
+            </div>
+        </header>
+
+        <div id="main-content-wrapper">
+            <main id="webview-container">
+                <!-- Webviews dinâmicas serão inseridas aqui -->
+
+                <div id="settings-page" class="hidden">
+                    <div class="settings-sidebar">
+                        <div class="settings-nav-header">Navegador</div>
+                        <div class="settings-nav-item active" data-tab="account">Minha Conta</div>
+                        <div class="settings-nav-item" data-tab="agent-settings">Operant Agent</div>
+                        <div class="settings-nav-item" data-tab="about">Sobre</div>
+                    </div>
+                    <div class="settings-body">
+
+                        <div id="account-tab" class="settings-tab-content">
+                            <h2>Sua Conta Operant</h2>
+                            <p class="tab-description">Gerencie sua sessão. Esta conta será usada pelo Agente de IA para
+                                autenticação em serviços.</p>
+
+                            <div class="settings-card">
+                                <div id="logged-in-view" class="hidden">
+                                    <div class="profile-minimal">
+                                        <p class="profile-email-simple" id="display-user-email">user@gmail.com</p>
+                                        <p class="profile-status-simple">Sincronização Ativa</p>
+                                    </div>
+                                    <button id="logout-btn" class="secondary-btn"
+                                        style="width: auto; margin-top: 24px;">Sair da Conta</button>
+                                </div>
+
+                                <div id="logged-out-view">
+                                    <p style="margin-bottom: 24px; color: #666; font-size: 14px;">Você está navegando
+                                        como convidado.</p>
+
+                                    <div class="auth-info-box"
+                                        style="background: rgba(234, 179, 8, 0.1); border: 1px solid rgba(234, 179, 8, 0.2); border-radius: 6px; padding: 12px; margin-bottom: 20px;">
+                                        <p
+                                            style="color: #ca8a04; font-size: 13px; margin: 0; display: flex; gap: 8px; align-items: start;">
+                                            <i class="fas fa-triangle-exclamation" style="margin-top: 2px;"></i>
+                                            <span><strong>Recomendação:</strong> Para que o Agente de IA funcione
+                                                plenamente em sites como YouTube ou Gmail, recomendamos usar suas
+                                                credenciais reais do Google aqui.</span>
+                                        </p>
+                                    </div>
+
+                                    <div class="auth-form">
+                                        <input type="email" id="settings-operant-email"
+                                            placeholder="E-mail (ex: seu.email@gmail.com)" class="auth-input">
+                                        <input type="password" id="settings-operant-password" placeholder="Senha"
+                                            class="auth-input">
+                                        <button id="settings-operant-login-btn" class="login-btn primary"
+                                            style="width: auto;">Entrar / Vincular</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="agent-settings-tab" class="settings-tab-content hidden">
+                            <h2>Operant Agent</h2>
+                            <p class="tab-description">Customize as funcionalidades e a aparência do seu Agente de IA.
+                            </p>
+
+                            <div class="settings-card">
+                                <h3>IA Engine</h3>
+                                <p class="settings-item-description">Escolha o seu provedor e modelo de inteligência
+                                    artificial preferido.</p>
+
+                                <div class="settings-item-row"
+                                    style="flex-direction: column; align-items: flex-start; gap: 10px;">
+                                    <label>Provedor:</label>
+                                    <select id="ai-provider" class="auth-input">
+                                        <option value="mistral" selected>Mistral AI</option>
+                                        <option value="openrouter">OpenRouter</option>
+                                    </select>
+                                </div>
+
+                                <div class="settings-item-row"
+                                    style="flex-direction: column; align-items: flex-start; gap: 10px;">
+                                    <label id="model-label">Modelo:</label>
+                                    <select id="ai-model" class="auth-input">
+                                        <optgroup label="Mistral AI" id="mistral-models">
+                                            <option value="pixtral-12b-2409">Pixtral 12B (Visão)</option>
+                                            <option value="mistral-large-latest">Mistral Large (Recomendado)</option>
+                                            <option value="mistral-medium-latest">Mistral Medium</option>
+                                            <option value="mistral-small-latest">Mistral Small</option>
+                                        </optgroup>
+                                        <optgroup label="OpenRouter" id="openrouter-models">
+                                            <option value="google/gemini-2.0-flash-exp:free">Gemini 2.0 Flash (Free)
+                                            </option>
+                                            <option value="openrouter/auto">Auto (Melhor custo/benefício)</option>
+                                        </optgroup>
+                                    </select>
+                                </div>
+
+                                <div class="settings-item-row"
+                                    style="flex-direction: column; align-items: flex-start; gap: 10px;">
+                                    <label id="api-key-label">API Key da Mistral:</label>
+                                    <div class="password-container">
+                                        <input type="password" id="mistral-api-key" placeholder="Sua API Key"
+                                            class="auth-input">
+                                        <button type="button" id="toggle-mistral-api-key" class="toggle-password">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div style="margin-top: 15px;">
+                                    <button id="save-api-key" class="login-btn primary"
+                                        style="width: auto; padding: 10px 20px;">Salvar Motor de IA</button>
+                                </div>
+                            </div>
+
+                            <div class="settings-card">
+                                <div class="settings-item-row">
+                                    <div class="settings-item-info">
+                                        <span class="settings-item-label">Inspeção Visual</span>
+                                        <p class="settings-item-description">Mostra blocos coloridos e números sobre os
+                                            elementos que a IA está analisando na página.</p>
+                                    </div>
+                                    <label class="switch">
+                                        <input type="checkbox" id="toggle-visual-inspection">
+                                        <span class="slider round"></span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="about-tab" class="settings-tab-content hidden">
+                            <h2>Sobre o Operant</h2>
+                            <p>Operant Browser v1.0.0</p>
+                            <div class="settings-card">
+                                <p>Um navegador inteligente e autônomo projetado para elevar sua produtividade ao
+                                    próximo nível.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            <aside id="agent-sidebar" class="hidden">
+                <div id="agent-resizer"></div>
+
+
+
+
+
+                <div id="agent-chat-container">
+                    <div id="agent-messages">
+                        <!-- Mensagens do agente aqui -->
+                        <div id="agent-suggestions">
+                            <div class="suggestion-header">
+                                <i class="fas fa-robot suggestion-bot-icon"></i>
+                                <h3>Como posso ajudar?</h3>
+                            </div>
+                            <div class="suggestion-grid">
+                                <div class="suggestion-card" data-prompt="Resuma os principais pontos desta página">
+                                    <i class="fas fa-file-alt"></i>
+                                    <span>Resumir página</span>
+                                </div>
+                                <div class="suggestion-card"
+                                    data-prompt="Pesquise por notícias de inteligência artificial">
+                                    <i class="fas fa-search"></i>
+                                    <span>Buscar notícias IA</span>
+                                </div>
+                                <div class="suggestion-card"
+                                    data-prompt="Vá para o youtube e procure por música lofi para estudar">
+                                    <i class="fab fa-youtube"></i>
+                                    <span>Lofi no YouTube</span>
+                                </div>
+                                <div class="suggestion-card" data-prompt="Extraia informações de contato desta página">
+                                    <i class="fas fa-id-card"></i>
+                                    <span>Extrair contatos</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="agent-permission-request" class="hidden">
+                        <div class="permission-text">Operant needs your permission</div>
+                        <div class="permission-actions">
+                            <button id="permission-no-btn" class="permission-btn no">No</button>
+                            <button id="permission-yes-btn" class="permission-btn yes">Yes</button>
+                        </div>
+                    </div>
+                    <div class="agent-input-container">
+                        <div class="agent-input-wrapper">
+                            <textarea id="agent-input" placeholder="Pergunte qualquer coisa..." rows="1"></textarea>
+                            <button id="agent-send-btn">
+                                <i class="fas fa-arrow-up"></i>
+                            </button>
+                        </div>
+                        <div class="agent-input-info">O Agente pode cometer erros. Verifique informações importantes.
+                        </div>
+                    </div>
+                </div>
+            </aside>
+        </div>
+
+
+    </div>
+
+    <div id="resize-overlay" class="hidden"></div>
+
+    <script src="ai-agent.js"></script>
+    <script src="renderer.js"></script>
+</body>
+
+</html>

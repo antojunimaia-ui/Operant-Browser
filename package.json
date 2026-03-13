@@ -1,0 +1,53 @@
+{
+  "name": "navegador-inteligente",
+  "productName": "Navegador Inteligente",
+  "version": "2.1.3",
+  "description": "Um navegador inteligente com assistente de IA integrado",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build-win": "electron-builder --win"
+  },
+  "build": {
+    "appId": "com.mistrals.navegador",
+    "productName": "Navegador Inteligente",
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "shortcutName": "Navegador Inteligente",
+      "artifactName": "${productName}-Setup-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "${productName}-Portable-${version}.${ext}"
+    },
+    "files": [
+      "**/*",
+      "!dist",
+      "!node_modules"
+    ]
+  },
+  "keywords": [
+    "browser",
+    "ai",
+    "electron"
+  ],
+  "author": "Mistrals",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "electron": "^40.0.0",
+    "electron-builder": "^24.13.3",
+    "electron-reload": "^2.0.0-alpha.1"
+  }
+}
