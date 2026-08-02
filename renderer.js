@@ -16,6 +16,7 @@ const operantEmailInput = document.getElementById('operant-email');
 const operantPasswordInput = document.getElementById('operant-password');
 const operantLoginBtn = document.getElementById('operant-login-btn');
 const skipLoginBtn = document.getElementById('skip-login-btn');
+const loadingScreen = document.getElementById('loading-screen');
 const appContainer = document.getElementById('app-container');
 
 // Auth UI Toggle Elements
@@ -64,20 +65,50 @@ function updateAuthStateUI() {
 }
 
 function hideLoginShowApp() {
+    const email = operantEmailInput.value.trim();
+    const password = operantPasswordInput.value.trim();
+    const isInfinite = (email === 'loading-infinite' && password === 'loading-infinite');
+
     loginScreen.style.opacity = '0';
     loginScreen.style.transition = 'opacity 0.5s ease-out';
+    
     setTimeout(() => {
         loginScreen.classList.add('hidden');
-        appContainer.classList.remove('hidden');
-        updateAuthStateUI();
+        
+        // Mostrar Loading Screen
+        loadingScreen.classList.remove('hidden');
+        loadingScreen.style.opacity = '1';
+        
+        // Se for debug infinito, não agendamos o encerramento do loading
+        if (isInfinite) {
+            console.log('♾️ Debug: Loading infinito ativado.');
+            return;
+        }
+
+        // Simular inicialização/carregamento normal
+        setTimeout(() => {
+            loadingScreen.style.opacity = '0';
+            
+            setTimeout(() => {
+                loadingScreen.classList.add('hidden');
+                appContainer.classList.remove('hidden');
+                updateAuthStateUI();
+            }, 500);
+        }, 2500); // Tempo do Loading
+        
     }, 500);
 }
 
 const operantSessionEmail = localStorage.getItem('operant_user_email');
 if (operantSessionEmail) {
+    // Mesmo se já logado, podemos mostrar um loading rápido para charme
     loginScreen.classList.add('hidden');
-    appContainer.classList.remove('hidden');
-    updateAuthStateUI();
+    loadingScreen.classList.remove('hidden');
+    setTimeout(() => {
+        loadingScreen.classList.add('hidden');
+        appContainer.classList.remove('hidden');
+        updateAuthStateUI();
+    }, 1500);
 }
 
 // Função auxiliar para atualizar credenciais da IA
@@ -132,6 +163,12 @@ operantLoginBtn.addEventListener('click', () => {
 
         hideLoginShowApp();
     } else {
+        // Debug Magic: loading-infinite
+        if (email === 'loading-infinite' && password === 'loading-infinite') {
+            hideLoginShowApp();
+            return;
+        }
+
         if (accounts[email] && accounts[email] === password) {
             localStorage.setItem('operant_user_email', email);
 
