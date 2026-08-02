@@ -5,8 +5,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Operant Browser</title>
-    <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="agent-styles.css">
+    <link rel="stylesheet" href="src/styles/variables.css">
+    <link rel="stylesheet" href="src/styles/base.css">
+    <link rel="stylesheet" href="src/styles/animations.css">
+    <link rel="stylesheet" href="src/styles/login.css">
+    <link rel="stylesheet" href="src/styles/loading.css">
+    <link rel="stylesheet" href="src/styles/tabs.css">
+    <link rel="stylesheet" href="src/styles/toolbar.css">
+    <link rel="stylesheet" href="src/styles/webview.css">
+    <link rel="stylesheet" href="src/styles/settings.css">
+    <link rel="stylesheet" href="src/styles/agent.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -181,6 +189,7 @@
                                     <select id="ai-provider" class="auth-input">
                                         <option value="mistral" selected>Mistral AI</option>
                                         <option value="openrouter">OpenRouter</option>
+                                        <option value="opencode-zen">OpenCode Zen</option>
                                     </select>
                                 </div>
 
@@ -198,6 +207,16 @@
                                             <option value="google/gemini-2.0-flash-exp:free">Gemini 2.0 Flash (Free)
                                             </option>
                                             <option value="openrouter/auto">Auto (Melhor custo/benefício)</option>
+                                        </optgroup>
+                                        <optgroup label="OpenCode Zen" id="zen-models">
+                                            <option value="deepseek-v4-flash">DeepSeek V4 Flash</option>
+                                            <option value="deepseek-v4-pro">DeepSeek V4 Pro</option>
+                                            <option value="deepseek-v4-flash-free">DeepSeek V4 Flash (Free)</option>
+                                            <option value="kimi-k2.7-code">Kimi K2.7 Code</option>
+                                            <option value="glm-5.2">GLM 5.2</option>
+                                            <option value="minimax-m3">MiniMax M3</option>
+                                            <option value="nemotron-3-ultra-free">Nemotron 3 Ultra (Free)</option>
+                                            <option value="mimo-v2.5-free">MiMo V2.5 (Free)</option>
                                         </optgroup>
                                     </select>
                                 </div>
@@ -255,6 +274,13 @@
 
 
                 <div id="agent-chat-container">
+                    <div id="agent-config" class="hidden">
+                        <h4>⚙️ Configure sua IA</h4>
+                        <p>Adicione uma API Key para usar o Agente autônomo.</p>
+                        <button type="button" id="agent-config-btn" class="primary-btn">
+                            <i class="fas fa-cog"></i> Abrir Configurações
+                        </button>
+                    </div>
                     <div id="agent-messages">
                         <!-- Mensagens do agente aqui -->
                         <div id="agent-suggestions">
@@ -310,8 +336,7 @@
 
     <div id="resize-overlay" class="hidden"></div>
 
-    <script src="ai-agent.js"></script>
-    <script src="renderer.js"></script>
+    <script type="module" src="src/renderer/app.js"></script>
 </body>
 
 </html>

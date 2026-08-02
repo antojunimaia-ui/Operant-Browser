@@ -1,0 +1,83 @@
+/* ========================================
+   Webview & Main Content Styles
+   ======================================== */
+
+/* Main Content Layout with Sidebar */
+#main-content-wrapper {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+}
+
+#webview-container {
+    flex: 1;
+    height: 100%;
+}
+
+#webview-container {
+    flex-grow: 1;
+    background: #000;
+    /* Dark background between loads */
+    position: relative;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    margin: 0;
+    overflow: hidden;
+}
+
+#webview-container {
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Webview Management */
+.tab-webview {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    background: white;
+}
+
+.hidden-webview {
+    visibility: hidden;
+    pointer-events: none;
+    z-index: -1;
+}
+
+webview {
+    width: 100%;
+    height: 100%;
+}
+
+/* AI Active Glow Effect */
+.ai-active-glow {
+    position: relative;
+    margin: 0 !important;
+    border-radius: 0;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 5;
+    overflow: hidden;
+}
+
+.ai-active-glow::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+    z-index: 9999;
+    border: 4px solid rgba(56, 189, 248, 0.4);
+    box-shadow:
+        inset 0 0 40px 10px rgba(56, 189, 248, 0.6),
+        inset 0 0 80px 20px rgba(56, 189, 248, 0.2);
+    animation: ai-glow-pulse 2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.ai-active-glow webview,
+.ai-active-glow .tab-webview {
+    width: 100% !important;
+    height: 100% !important;
+    border-radius: 0;
+}

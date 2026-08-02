@@ -1,0 +1,177 @@
+/* ========================================
+   Tabs & Top Bar Styles
+   ======================================== */
+
+/* Row 1: Top Bar & Tabs */
+#top-bar {
+    display: flex;
+    align-items: center;
+    background-color: #0f1218;
+    height: 38px;
+    padding: 0 8px;
+    -webkit-app-region: drag;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+#tabs-container {
+    display: flex;
+    align-items: center;
+    flex-grow: 1;
+    height: 100%;
+    gap: 4px;
+}
+
+#tabs-menu-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-dim);
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 10px;
+    transition: all 0.2s;
+    -webkit-app-region: no-drag;
+}
+
+#tabs-menu-btn:hover {
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text-main);
+}
+
+#tabs-list {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    gap: 12px;
+}
+
+.tab {
+    flex: 0 1 auto;
+    min-width: 160px;
+    max-width: 240px;
+    height: 32px;
+    padding: 0 14px;
+    background: transparent;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--text-dim);
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    align-items: center;
+    position: relative;
+    -webkit-app-region: no-drag;
+    border: none;
+}
+
+/* Vertical separator for inactive tabs */
+.tab:not(.active):not(:last-child)::after {
+    content: '';
+    position: absolute;
+    right: -6px;
+    top: 10px;
+    bottom: 10px;
+    width: 1px;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.tab:hover {
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--text-main);
+}
+
+.tab.active {
+    background: #2a2e38;
+    color: #fff;
+    z-index: 2;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.tab.active::before {
+    display: none;
+    /* Remove the top line */
+}
+
+.tab-title {
+    flex-grow: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-right: 8px;
+    text-align: left;
+}
+
+.tab-icon-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 10px;
+    width: 14px;
+    height: 14px;
+}
+
+.tab-favicon {
+    border-radius: 2px;
+    object-fit: contain;
+}
+
+.tab-favicon-default {
+    font-size: 11px;
+    color: var(--text-dim);
+}
+
+.close-tab {
+    width: 18px;
+    height: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    font-size: 10px;
+    opacity: 0;
+    transition: all 0.2s;
+}
+
+.tab:hover .close-tab,
+.tab.active .close-tab {
+    opacity: 0.6;
+}
+
+.close-tab:hover {
+    background: rgba(255, 255, 255, 0.1);
+    opacity: 1 !important;
+}
+
+#new-tab-btn {
+    background: transparent;
+    border: none;
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    color: var(--text-dim);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 12px;
+    transition: all 0.2s;
+    -webkit-app-region: no-drag;
+}
+
+#new-tab-btn:hover {
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text-main);
+}
+
+/* Window Controls Spacer (for titleBarOverlay on Windows) */
+.window-controls-spacer {
+    width: 140px;
+    /* Adjust based on typical Windows controls width */
+    height: 100%;
+    -webkit-app-region: drag;
+}
